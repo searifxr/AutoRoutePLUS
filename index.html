@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoRoute+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen">
+  <div class="card">
+    <h1>Welcome to AutoRoute+</h1>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- PREFERENCES SCREEN -->
+<div id="prefScreen" class="screen hidden">
+  <div class="card">
+    <h2>Hello, <span id="userDisplay"></span>! Set your commute preferences:</h2>
+
+    <label>Select City:</label>
+    <select id="citySelect" onchange="updateLocations()">
+      <option value="Washington">Washington</option>
+      <option value="New York">New York</option>
+    </select>
+
+    <input type="text" id="fromSearch" placeholder="Search From location" oninput="filterLocations('from')">
+    <select id="fromLocation"></select>
+
+    <input type="text" id="toSearch" placeholder="Search To location" oninput="filterLocations('to')">
+    <select id="toLocation"></select>
+
+    <label>Route Type:</label>
+    <select id="routeType">
+      <option value="Fastest">Fastest</option>
+      <option value="Scenic">Scenic</option>
+    </select>
+
+    <label>Transport Mode:</label>
+    <select id="transportMode">
+      <option value="Car">Car 🚗</option>
+      <option value="Bike">Bike 🚴</option>
+      <option value="Walk">Walk 🚶</option>
+    </select>
+
+    <button onclick="generateRoute()">Generate Route</button>
+  </div>
+</div>
+
+<!-- OUTPUT SCREEN -->
+<div id="outputScreen" class="screen hidden">
+  <div class="card">
+    <h2>Your Suggested Route</h2>
+    <div id="routeInfo"></div>
+    <button onclick="copyRoute()">📋 Copy Route</button>
+    <button onclick="backToPref()">← Back</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
